@@ -41,7 +41,7 @@ typecheck: install
 build: install
     vp run build
 
-# Render public/og.png, the link-preview image, from the built setup screen
+# Render public/og.jpg, the link-preview image, from the built setup screen
 og-image: build
     node scripts/og-image.ts
 

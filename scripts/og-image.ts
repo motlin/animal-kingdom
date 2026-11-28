@@ -2,9 +2,11 @@ import {readFile} from 'node:fs/promises';
 import {extname, join} from 'node:path';
 import {chromium} from 'playwright';
 
-// Renders public/og.png, the 1200x630 image link previews show, from the built setup screen itself: the logo and the
+// Renders public/og.jpg, the 1200x630 image link previews show, from the built setup screen itself: the logo and the
 // animal picker, with the toggles, abilities and start controls hidden. Run it with `just og-image` after changing that screen.
-const OUT = 'public/og.png';
+const OUT = 'public/og.jpg';
+// The painted logo makes a PNG of the card about 500KB, over what some apps fetch for a preview, so it is a JPEG.
+const QUALITY = 85;
 const ORIGIN = 'http://og.local';
 const TYPES: Record<string, string> =
 {
@@ -82,6 +84,8 @@ try
 	await page.screenshot(
 		{
 			path: OUT,
+			type: 'jpeg',
+			quality: QUALITY,
 		},
 	);
 	console.log(`wrote ${OUT}`);
